@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Complete fitness and nutrition blueprint — PPL training, badminton drills, diet plan, health protocols">
+<title>Fitness Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1E40AF;--b2:#1D4ED8;--b3:#3B82F6;--bbg:#EFF6FF;--blt:#BFDBFE;
+  --green:#059669;--gbg:#ECFDF5;--glt:#A7F3D0;
+  --red:#DC2626;--rbg:#FEF2F2;--rlt:#FECACA;
+  --amber:#B45309;--abg:#FFFBEB;--alt:#FDE68A;
+  --purple:#6D28D9;--pbg:#F5F3FF;--plt:#DDD6FE;
+  --text:#0F172A;--t2:#334155;--t3:#64748B;--t4:#94A3B8;
+  --border:#E2E8F0;--card:#FFF;--bg:#F1F5F9;--bg2:#F8FAFC;
+  --r:14px;--rs:8px;
+  --sh:0 1px 3px rgba(15,23,42,.07),0 4px 20px rgba(15,23,42,.05);
+  --shlg:0 4px 16px rgba(15,23,42,.1),0 20px 48px rgba(15,23,42,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* HERO */
+.hero{background:linear-gradient(145deg,#080F1F 0%,#0F2045 45%,#1A3A7A 80%,#1E40AF 100%);color:#fff;padding:2.5rem 1.5rem 2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:420px;height:420px;background:radial-gradient(circle,rgba(59,130,246,.15) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent)}
+.hero-inner{position:relative;z-index:1;max-width:820px;margin:0 auto}
+.hero-tag{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#93C5FD;margin-bottom:.6rem}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.1rem,6vw,3.2rem);font-weight:900;line-height:.95;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero h1 em{color:#60A5FA;font-style:normal}
+.hero-sub{font-size:.875rem;color:rgba(255,255,255,.6);max-width:500px;line-height:1.6;margin-bottom:1.5rem;font-weight:500}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:100px;padding:.28rem .82rem;font-size:.72rem;font-weight:600;backdrop-filter:blur(4px)}
+.pill.g{background:rgba(16,185,129,.18);border-color:rgba(167,243,208,.25)}
+.pill.r{background:rgba(239,68,68,.18);border-color:rgba(254,202,202,.25)}
+
+/* MAIN NAV */
+.mnav{background:#fff;border-bottom:1.5px solid var(--border);position:sticky;top:0;z-index:999;box-shadow:0 2px 12px rgba(15,23,42,.06)}
+.mnav-inner{display:flex;max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.mnav-inner::-webkit-scrollbar{display:none}
+.mtab{flex:0 0 auto;padding:.85rem 1.15rem;font-size:.78rem;font-weight:700;letter-spacing:.01em;color:var(--t3);border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all .2s;white-space:nowrap}
+.mtab:hover:not(.active){color:var(--text);background:var(--bg2)}
+.mtab.active{color:var(--b2);border-bottom-color:var(--b2)}
+
+/* WRAP */
+.wrap{max-width:900px;margin:0 auto;padding:1.75rem 1.1rem 5rem}
+.tc{display:none}.tc.active{display:block}
+
+/* SECTION HEADER */
+.sh{display:flex;align-items:center;gap:.75rem;margin:2.25rem 0 1.1rem}
+.sh:first-child{margin-top:0}
+.si{width:36px;height:36px;background:var(--b2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.sh-t{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+.sh-s{font-size:.73rem;color:var(--t3);margin-top:.05rem;font-weight:500}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.35rem;margin-bottom:1rem;box-shadow:var(--sh);transition:box-shadow .2s}
+.card:hover{box-shadow:var(--shlg)}
+.ctitle{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--b2);margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem}
+.ctitle::before{content:'';width:6px;height:6px;background:var(--b2);border-radius:50%;flex-shrink:0}
+
+/* CALLOUTS */
+.cl{border-radius:var(--rs);padding:1rem 1.15rem;margin:1rem 0;font-size:.86rem;line-height:1.68;border-left:4px solid;font-weight:500}
+.cl-blue{background:var(--bbg);border-color:var(--b2);color:#1e3a8a}
+.cl-amber{background:var(--abg);border-color:var(--amber);color:#78350F}
+.cl-green{background:var(--gbg);border-color:var(--green);color:#065F46}
+.cl-red{background:var(--rbg);border-color:var(--red);color:#7F1D1D}
+.cl-purple{background:var(--pbg);border-color:var(--purple);color:#4C1D95}
+
+/* EXERCISE LIST */
+.xl{list-style:none}
+.xl li{font-size:.875rem;padding:.42rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.6rem;line-height:1.5;font-weight:500}
+.xl li:last-child{border-bottom:none}
+.xl li::before{content:'→';color:var(--b2);font-size:.75rem;flex-shrink:0;margin-top:3px;font-weight:700}
+.xs{color:var(--t4);font-size:.73rem;margin-left:auto;flex-shrink:0;padding-left:.5rem;font-weight:600}
+
+/* BADGES */
+.bx{display:inline-flex;align-items:center;font-size:.62rem;padding:.1rem .42rem;border-radius:4px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-left:.3rem;vertical-align:middle}
+.bx-new{background:var(--gbg);color:var(--green);border:1px solid var(--glt)}
+.bx-mand{background:var(--abg);color:var(--amber);border:1px solid var(--alt)}
+.bx-warn{background:var(--rbg);color:var(--red);border:1px solid var(--rlt)}
+
+/* SECTION LABEL */
+.slb{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--t3);margin:.9rem 0 .5rem;display:flex;align-items:center;gap:.5rem}
+.slb::after{content:'';flex:1;height:1px;background:var(--border)}
+.slb.ac{color:var(--b2)}.slb.ac::after{background:var(--blt)}
+
+/* PROTO BOX */
+.pb{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);overflow:hidden;margin:.75rem 0}
+.pr{display:flex;justify-content:space-between;align-items:flex-start;padding:.72rem 1rem;border-bottom:1px solid var(--border);font-size:.84rem;gap:.75rem}
+.pr:last-child{border-bottom:none}
+.pk{color:var(--t3);font-size:.78rem;font-weight:600;flex-shrink:0}
+.pv{font-weight:700;text-align:right}
+.pv.ok{color:var(--green)}.pv.no{color:var(--red)}
+
+/* INNER TABS */
+.itabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.itab{background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--rs);padding:.4rem .9rem;font-size:.77rem;font-weight:700;color:var(--t3);transition:all .18s;white-space:nowrap}
+.itab.active{background:var(--bbg);border-color:var(--b3);color:var(--b2)}
+.itab:hover:not(.active){border-color:var(--b3);color:var(--b2)}
+.ic{display:none}.ic.active{display:block}
+
+/* DRILL CARD */
+.dc{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--b2);border-radius:var(--r);margin-bottom:.9rem;box-shadow:var(--sh)}
+.dc.grn{border-left-color:var(--green)}
+.dc-h{display:flex;gap:1.1rem;padding:1.15rem 1.3rem;align-items:flex-start}
+.dc-n{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:900;color:var(--b2);flex-shrink:0;min-width:2.4rem;line-height:1;letter-spacing:-.04em}
+.dc.grn .dc-n{color:var(--green)}
+.dc-title{font-size:.95rem;font-weight:700;margin-bottom:.22rem}
+.dc-sets{display:inline-block;font-size:.68rem;background:var(--bbg);color:var(--b2);border:1px solid var(--blt);padding:.12rem .5rem;border-radius:4px;font-weight:700;margin-bottom:.38rem}
+.dc.grn .dc-sets{background:var(--gbg);color:var(--green);border-color:var(--glt)}
+.dc-why{font-size:.78rem;color:var(--b3);margin-bottom:.38rem;font-style:italic;font-weight:600}
+.dc.grn .dc-why{color:var(--green)}
+.dc-how{font-size:.82rem;color:var(--t2);line-height:1.62}
+.dc-warn{font-size:.73rem;color:var(--amber);margin-top:.38rem;font-weight:600}
+
+/* SCHEDULE DAYS */
+.sday{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:.8rem;box-shadow:var(--sh);overflow:hidden}
+.sday-hd{display:flex;align-items:center;gap:.85rem;padding:.95rem 1.15rem;cursor:pointer;user-select:none;border-bottom:1px solid transparent;transition:background .15s}
+.sday-hd:hover,.sday-hd.open{background:var(--bg2)}
+.sday-hd.open{border-bottom-color:var(--border)}
+.sday-badge{font-size:.68rem;font-weight:800;padding:.24rem .65rem;border-radius:6px;flex-shrink:0;text-align:center;min-width:88px;letter-spacing:.02em}
+.sb-blue{background:var(--bbg);color:var(--b2);border:1px solid var(--blt)}
+.sb-teal{background:var(--gbg);color:var(--green);border:1px solid var(--glt)}
+.sb-pur{background:var(--pbg);color:var(--purple);border:1px solid var(--plt)}
+.sday-name{font-weight:700;font-size:.9rem;flex:1}
+.sday-note{font-size:.73rem;color:var(--t3);font-weight:500}
+.sday-chv{color:var(--t4);font-size:.78rem;transition:transform .2s}
+.sday-chv.open{transform:rotate(180deg)}
+.sday-bd{padding:1rem 1.15rem;display:none}
+.sday-bd.open{display:block}
+
+/* RULES */
+.rr{display:flex;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.rr:last-child{border-bottom:none}
+.rnum{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;flex-shrink:0;min-width:2rem;line-height:1;letter-spacing:-.04em}
+.rt{font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.rd{font-size:.82rem;color:var(--t2);line-height:1.58;font-weight:500}
+
+/* PHASE TIMELINE */
+.ptl{padding-left:1.4rem;position:relative}
+.ptl::before{content:'';position:absolute;left:7px;top:4px;bottom:4px;width:2px;background:linear-gradient(to bottom,var(--b2),var(--green))}
+.pi{position:relative;margin-bottom:1.35rem;padding-left:.2rem}
+.pi::before{content:'';position:absolute;left:-1.4rem;top:6px;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--bg)}
+.pi:nth-child(1)::before{background:var(--b2)}
+.pi:nth-child(2)::before{background:var(--amber)}
+.pi:nth-child(3)::before{background:var(--green)}
+.pi:nth-child(4)::before{background:var(--purple)}
+.ptag{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--b2);margin-bottom:.15rem}
+.pi:nth-child(2) .ptag{color:var(--amber)}
+.pi:nth-child(3) .ptag{color:var(--green)}
+.pi:nth-child(4) .ptag{color:var(--purple)}
+.pname{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;letter-spacing:-.02em;margin-bottom:.2rem}
+.pdesc{font-size:.83rem;color:var(--t2);line-height:1.58;font-weight:500}
+
+/* RECOVERY */
+.ri{display:flex;gap:.9rem;padding:.9rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.ri:last-child{border-bottom:none}
+.ri-icon{font-size:1.5rem;flex-shrink:0}
+.ri-t{font-size:.9rem;font-weight:700;margin-bottom:.2rem}
+.ri-d{font-size:.82rem;color:var(--t2);line-height:1.58;font-weight:500}
+
+/* DIET */
+.pb-banner{border-radius:var(--r);padding:1.1rem 1.5rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:.85rem;flex-wrap:wrap}
+.pb-bulk{background:linear-gradient(90deg,#EFF6FF,#DBEAFE);border:1px solid #BFDBFE}
+.pb-cut{background:linear-gradient(90deg,#ECFDF5,#BBF7D0);border:1px solid #6EE7B7}
+.pb-icon{font-size:1.7rem}
+.pb-text h3{font-size:.95rem;font-weight:700;font-family:'Fraunces',serif}
+.pb-text p{font-size:.73rem;color:var(--t3);margin-top:.1rem;font-weight:500}
+.pb-avg{margin-left:auto;display:flex;gap:.9rem;flex-wrap:wrap}
+.avs .v{font-size:1.15rem;font-weight:800;color:var(--b2);display:block;font-family:'Fraunces',serif}
+.avs .l{font-size:.62rem;color:var(--t4);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.pb-cut .avs .v{color:var(--green)}
+
+/* DAY PILLS */
+.dnav{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.15rem;margin-bottom:1.25rem}
+.dnav::-webkit-scrollbar{display:none}
+.dpill{flex:0 0 auto;padding:.4rem .88rem;border-radius:100px;font-size:.77rem;font-weight:700;border:2px solid var(--border);background:var(--card);color:var(--t3);transition:all .18s;line-height:1.3}
+.dpill .sub{font-size:.6rem;opacity:.7;display:block;text-align:center;font-weight:600}
+.veg-p:hover,.veg-p.active{border-color:var(--green);color:var(--green)}
+.veg-p.active{background:var(--green);color:#fff}
+.nv-p:hover,.nv-p.active{border-color:var(--red);color:var(--red)}
+.nv-p.active{background:var(--red);color:#fff}
+
+/* DAY HEADER */
+.dhdr{border-radius:var(--r);padding:1.15rem 1.5rem;margin-bottom:1.1rem;color:#fff;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.9rem}
+.dhdr.v{background:linear-gradient(135deg,#064E3B,#059669)}
+.dhdr.n{background:linear-gradient(135deg,#7F1D1D,#DC2626)}
+.dh-l h2{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;letter-spacing:-.02em}
+.dhbadge{font-size:.63rem;font-weight:700;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.28);border-radius:100px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:middle}
+.dh-note{font-size:.74rem;opacity:.78;margin-top:.15rem;font-weight:600}
+.dh-r{display:flex;gap:.65rem;flex-wrap:wrap}
+.tc-chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:.45rem .85rem;text-align:center;min-width:70px}
+.tc-chip .tv{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;display:block}
+.tc-chip .tl{font-size:.6rem;opacity:.75;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+
+/* MEALS GRID */
+.mgrid{display:grid;grid-template-columns:1fr;gap:.9rem}
+@media(min-width:580px){.mgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* MEAL CARD */
+.mc{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid var(--border);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.mc:hover{transform:translateY(-2px);box-shadow:var(--shlg)}
+.mc-hd{padding:.78rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+.mc.v .mc-hd{background:var(--gbg);border-bottom:2px solid var(--glt)}
+.mc.n .mc-hd{background:var(--rbg);border-bottom:2px solid var(--rlt)}
+.mc-type{font-size:.67rem;font-weight:800;padding:.14rem .48rem;border-radius:5px;text-transform:uppercase;letter-spacing:.05em}
+.mc.v .mc-type{background:var(--glt);color:var(--green)}
+.mc.n .mc-type{background:var(--rlt);color:var(--red)}
+.mc-time{font-size:.7rem;color:var(--t4);font-weight:700}
+.mc-bd{padding:.65rem .95rem;flex:1}
+.fr{display:flex;justify-content:space-between;align-items:flex-start;padding:.4rem 0;border-bottom:1px solid #F1F5F9;gap:.4rem}
+.fr:last-child{border-bottom:none}
+.fi{flex:1;min-width:0}
+.fn{font-size:.82rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fq{font-size:.68rem;color:var(--t4);margin-top:.05rem;font-weight:500}
+.fm{display:flex;gap:.25rem;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.mb{font-size:.64rem;font-weight:800;padding:.11rem .34rem;border-radius:4px;white-space:nowrap}
+.mb-k{background:#FFF7ED;color:#C2410C}
+.mb-p{background:var(--bbg);color:var(--b2)}
+.mb-f{background:#F0FDF4;color:#166534}
+.mb-ph{background:var(--bg2);color:var(--t4);font-style:italic;font-weight:500}
+.mc-ft{padding:.5rem .95rem;background:var(--bg2);border-top:1px solid var(--border);display:flex;gap:.65rem;justify-content:flex-end}
+.sf{font-size:.7rem;font-weight:700;color:var(--t3)}
+.sf span{color:var(--text);font-weight:800}
+
+/* CHEATS */
+.ch-hdr{background:linear-gradient(145deg,#1E1B4B,#4338CA);color:#fff;border-radius:var(--r);padding:1.5rem;margin-bottom:1.35rem;position:relative;overflow:hidden}
+.ch-hdr::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(167,139,250,.2),transparent 65%);pointer-events:none}
+.ch-hdr h2{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;position:relative}
+.ch-hdr p{font-size:.82rem;opacity:.68;margin-top:.3rem;font-weight:500;position:relative}
+.cgrid{display:grid;grid-template-columns:1fr;gap:.75rem}
+@media(min-width:560px){.cgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+.cc{background:var(--card);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.cc:hover{transform:translateY(-2px);box-shadow:var(--shlg)}
+.cc-top{padding:.82rem 1rem;background:linear-gradient(135deg,var(--pbg),#EDE9FE);border-bottom:2px solid var(--plt);display:flex;justify-content:space-between;align-items:flex-start;gap:.4rem}
+.cc-name{font-size:.85rem;font-weight:700;color:#1E1B4B;flex:1;min-width:0}
+.cc-cat{font-size:.63rem;font-weight:800;background:var(--plt);color:var(--purple);border-radius:100px;padding:.1rem .45rem;flex-shrink:0;letter-spacing:.03em}
+.cc-bd{padding:.72rem 1rem}
+.cc-port{font-size:.7rem;color:var(--t4);margin-bottom:.52rem;font-weight:600}
+.cc-macs{display:flex;gap:.28rem;flex-wrap:wrap;margin-bottom:.5rem}
+.cm{font-size:.65rem;font-weight:800;padding:.13rem .4rem;border-radius:5px}
+.cm-k{background:#FFF7ED;color:#C2410C}.cm-p{background:var(--bbg);color:var(--b2)}
+.cm-c{background:#F0FDF4;color:#166534}.cm-f{background:var(--rbg);color:var(--red)}
+.cc-note{font-size:.72rem;color:var(--t2);font-style:italic;line-height:1.55;font-weight:500}
+.plan-note{margin-top:.9rem;background:var(--bbg);border:1px solid var(--blt);border-radius:var(--rs);padding:.72rem 1rem;font-size:.78rem;color:#1e3a8a;font-weight:600;line-height:1.62}
+
+/* MACRO GRID */
+.mgr{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.9rem 0}
+@media(min-width:480px){.mgr{grid-template-columns:repeat(4,1fr)}}
+.mcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);padding:.9rem;position:relative;overflow:hidden}
+.mcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.mcard.kcal::after{background:var(--green)}.mcard.prot::after{background:var(--b2)}
+.mcard.carb::after{background:var(--amber)}.mcard.fat::after{background:var(--purple)}
+.mlbl{font-size:.65rem;text-transform:uppercase;letter-spacing:.09em;color:var(--t3);font-weight:700;margin-bottom:.25rem}
+.mval{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:700;line-height:1;letter-spacing:-.03em}
+.munit{font-size:.7rem;color:var(--t3);margin-top:.2rem;font-weight:600}
+
+/* RESPONSIVE */
+@media(max-width:380px){.dh-r{gap:.45rem}.tc-chip{min-width:60px}.tc-chip .tv{font-size:1rem}.mtab{padding:.78rem .9rem;font-size:.73rem}}
+@media(min-width:768px){.wrap{padding:2rem 1.5rem 5rem}}
+@media(min-width:1200px){.wrap{padding:2rem 2rem 5rem;max-width:940px}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">Bodybuilder First &nbsp;·&nbsp; Badminton Enthusiast &nbsp;·&nbsp; IT Professional</p>
+    <h1>Build. <em>Shred.</em><br>Play.</h1>
+    <p class="hero-sub">Complete fitness &amp; nutrition blueprint — PPL training, badminton drills, diet plan, health protocols. Built around your real life, not a template.</p>
+    <div class="pills">
+      <span class="pill">Phase 1 · Lean Bulk</span>
+      <span class="pill">PPL · 4–5×/wk</span>
+      <span class="pill g">2 Veg Days</span>
+      <span class="pill r">5 Non-Veg Days</span>
+      <span class="pill">Super You · 24g/scoop</span>
+      <span class="pill">Badminton · 2×/wk</span>
+      <span class="pill">165cm · 75kg · ~20% BF</span>
+    </div>
+  </div>
+</div>
+
+<nav class="mnav">
+  <div class="mnav-inner">
+    <button class="mtab active" data-tab="overview" onclick="swTab('overview')">Overview</button>
+    <button class="mtab" data-tab="schedule" onclick="swTab('schedule')">Schedule</button>
+    <button class="mtab" data-tab="ppl" onclick="swTab('ppl')">PPL Workouts</button>
+    <button class="mtab" data-tab="drills" onclick="swTab('drills')">Badminton Drills</button>
+    <button class="mtab" data-tab="cardio" onclick="swTab('cardio')">Cardio</button>
+    <button class="mtab" data-tab="diet" onclick="swTab('diet')">Diet Plan</button>
+    <button class="mtab" data-tab="health" onclick="swTab('health')">Health &amp; Recovery</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- OVERVIEW -->
+<div id="tc-overview" class="tc active">
+  <div class="sh"><div class="si">🎯</div><div><div class="sh-t">Goal Priority — Locked In</div><div class="sh-s">Primary → secondary sequence</div></div></div>
+  <div class="cl cl-amber"><strong>Goal order is set.</strong> Bodybuilder physique is primary — badminton improvement comes after you're satisfied with your muscular look. More hypertrophy volume now, badminton drills as supplementary finishers on gym days. This changes everything about how to read this plan.</div>
+  <div class="ptl">
+    <div class="pi"><div class="ptag">Now → Month 3–4 · Phase 1</div><div class="pname">Lean Bulk — Build Muscle</div><div class="pdesc">PPL with hypertrophy focus (8–12 reps, progressive overload every 1–2 weeks). ~2,000–2,200 kcal clean days. Protein 150–157g daily. Cheat meals as natural surplus. Badminton twice a week. Drills as finishers.</div></div>
+    <div class="pi"><div class="ptag">Month 4–7 · Phase 2</div><div class="pname">Cut — Reveal the Muscle</div><div class="pdesc">Consistent 1,879–1,959 kcal. No cheats. Protein maintained 150–155g (muscle preservation). Zone 2 cardio 3–4×/week. Target: 14–15% BF, visible definition. This is the bodybuilder look phase.</div></div>
+    <div class="pi"><div class="ptag">Month 7+ · Phase 3</div><div class="pname">Athletic Maintenance</div><div class="pdesc">~2,350 kcal maintenance. Functional shift — more compound movements. Badminton becomes structured focus. Upper body mass maintained; physique stays muscular but moves toward athletic. Your permanent look.</div></div>
+    <div class="pi"><div class="ptag">Ongoing</div><div class="pname">Lifetime — Fit, Lean, Sharp on Court</div><div class="pdesc">Gym 4–5×/week. Badminton twice a week. Eating at maintenance. Comfortable in your skin, playing well, staying injury-free. No end date — this is the lifestyle.</div></div>
+  </div>
+  <div class="sh"><div class="si">✅</div><div><div class="sh-t">What's in This Plan</div></div></div>
+  <div class="card">
+    <ul class="xl">
+      <li>PPL mapped to your actual exercises — flat/incline DB, cables, landmine, leg press alternatives<span class="xs">Gym tab</span></li>
+      <li>8 gym-based badminton drills — bands, med ball, open floor. No court needed<span class="xs">Drills tab</span></li>
+      <li>Super You protein integrated — exact macros per day, veg/non-veg variants<span class="xs">Diet tab</span></li>
+      <li>Overnight oats breakfast — oats + chia + curd + protein + dry fruits + guava/mango<span class="xs">Diet tab</span></li>
+      <li>Curry = 200 kcal placeholder only · Protein Bar = Mon/Thu only · Zero coffee<span class="xs">Diet tab</span></li>
+      <li>Zone 2 cardio protocol — stationary bike prioritized for back and knee safety<span class="xs">Cardio tab</span></li>
+      <li>5-min daily morning back routine + office posture protocol<span class="xs">Health tab</span></li>
+      <li>Hip thrusts + core finisher added to Legs Day — back rehab + smash jump power<span class="xs">Gym tab</span></li>
+    </ul>
+  </div>
+  <div class="sh"><div class="si">⚡</div><div><div class="sh-t">Immediate Actions</div></div></div>
+  <div class="cl cl-red"><strong>Start the 5-min morning back routine today.</strong> Before your phone. Cat-cow, bird dog, glute bridge, child's pose, hip flexor stretch. Treats the disc issue better than any gym exercise. Results show at 3–4 weeks.</div>
+  <div class="cl cl-amber"><strong>Breakfast is now the overnight oats bowl</strong> — curd 100g + chia + oats + 1.5 scoop Super You + 20g dry fruits + guava (or mango on bulking non-veg days). This is your standard morning meal every day.</div>
+  <div class="cl cl-green"><strong>Get the serum uric acid blood test</strong> — simple and cheap. Confirms whether knee soreness is uric acid vs training load. Then follow the targeted guidance in the Health tab.</div>
+  <div class="cl cl-blue"><strong>Egg adjustment:</strong> WED/FRI/SAT/SUN = 3 whole eggs + 2 egg whites. TUE = 4 whole eggs. VEG days = no eggs. All days hit 150–157g protein consistently.</div>
+</div>
+
+<!-- SCHEDULE -->
+<div id="tc-schedule" class="tc">
+  <div class="sh"><div class="si">📅</div><div><div class="sh-t">Flexible Weekly Framework</div><div class="sh-s">Blocks you arrange around your week — not a rigid timetable</div></div></div>
+  <div class="cl cl-blue">Each week arrange: <strong>Push · Pull · Legs · 4th Gym (optional) · Badminton ×2 · Rest</strong>. Badminton drills are 10–15 min finishers tagged to Push and Legs days — no extra sessions needed.</div>
+  <div class="card">
+    <div class="rr"><div class="rnum" style="color:var(--red)">1</div><div><div class="rt">Leg Day → min 24h gap → Badminton</div><div class="rd">Back and knees need recovery after hip thrusts and leg curls. Playing on fatigued legs is when your back flares up. If badminton is Saturday, leg day must be Thursday at the latest.</div></div></div>
+    <div class="rr"><div class="rnum" style="color:var(--amber)">2</div><div><div class="rt">Don't gym and badminton same day</div><div class="rd">After a full office day, one intense activity is the ceiling. Stacking both raises injury risk significantly — especially for your back post-leg day.</div></div></div>
+    <div class="rr"><div class="rnum" style="color:var(--green)">3</div><div><div class="rt">Badminton drills are finishers — not separate sessions</div><div class="rd">Gym-based drills are 10–15 minutes added at the end of Push and Leg days. No extra visits needed. See the Badminton Drills tab for which drill attaches to which day.</div></div></div>
+  </div>
+  <div class="sh"><div class="si">📋</div><div><div class="sh-t">3 Sample Week Templates</div><div class="sh-s">Tap each to expand</div></div></div>
+  <div class="sday">
+    <div class="sday-hd" onclick="toggleDay(this)"><div class="sday-badge sb-blue">Template A</div><div><div class="sday-name">4 Gym · 2 Badminton · 1 Rest</div><div class="sday-note">Most common, well-balanced</div></div><div class="sday-chv">▼</div></div>
+    <div class="sday-bd">
+      <div class="pb"><div class="pr"><span class="pk">Monday</span><span class="pv">🏋️ Pull Day</span></div><div class="pr"><span class="pk">Tuesday</span><span class="pv">🏋️ Push Day + Smash Drills</span></div><div class="pr"><span class="pk">Wednesday</span><span class="pv">🏸 Badminton</span></div><div class="pr"><span class="pk">Thursday</span><span class="pv">🏋️ Legs Day + Movement Drills</span></div><div class="pr"><span class="pk">Friday</span><span class="pv">😴 Rest</span></div><div class="pr"><span class="pk">Saturday</span><span class="pv">🏋️ 4th Day: Arms + Core (optional)</span></div><div class="pr"><span class="pk">Sunday</span><span class="pv">🏸 Badminton</span></div></div>
+      <div class="cl cl-green" style="margin:0">Leg Day Thu → Badminton Sun = 72h gap ✅. Drills are finishers on Push and Legs days — no extra visits.</div>
+    </div>
+  </div>
+  <div class="sday">
+    <div class="sday-hd" onclick="toggleDay(this)"><div class="sday-badge sb-teal">Template B</div><div><div class="sday-name">4 Gym · 2 Badminton · 1 Rest</div><div class="sday-note">Midweek rest variant</div></div><div class="sday-chv">▼</div></div>
+    <div class="sday-bd">
+      <div class="pb"><div class="pr"><span class="pk">Monday</span><span class="pv">🏋️ Push Day + Smash Drills</span></div><div class="pr"><span class="pk">Tuesday</span><span class="pv">🏸 Badminton</span></div><div class="pr"><span class="pk">Wednesday</span><span class="pv">😴 Rest</span></div><div class="pr"><span class="pk">Thursday</span><span class="pv">🏋️ Pull Day</span></div><div class="pr"><span class="pk">Friday</span><span class="pv">🏋️ Legs Day + Movement Drills</span></div><div class="pr"><span class="pk">Saturday</span><span class="pv">🏸 Badminton</span></div><div class="pr"><span class="pk">Sunday</span><span class="pv">🏋️ 4th Day: Arms + Core</span></div></div>
+      <div class="cl cl-amber" style="margin:0">Leg Fri → Badminton Sat = 12h gap ⚠️. Move Legs to Thursday if choosing this template.</div>
+    </div>
+  </div>
+  <div class="sday">
+    <div class="sday-hd" onclick="toggleDay(this)"><div class="sday-badge sb-pur">Template C</div><div><div class="sday-name">5 Gym · 2 Badminton · Active Rest</div><div class="sday-note">High energy week only</div></div><div class="sday-chv">▼</div></div>
+    <div class="sday-bd">
+      <div class="pb"><div class="pr"><span class="pk">Monday</span><span class="pv">🏋️ Push Day + Smash Drills</span></div><div class="pr"><span class="pk">Tuesday</span><span class="pv">🏋️ Pull Day</span></div><div class="pr"><span class="pk">Wednesday</span><span class="pv">🏸 Badminton</span></div><div class="pr"><span class="pk">Thursday</span><span class="pv">🏋️ Legs Day + Movement Drills</span></div><div class="pr"><span class="pk">Friday</span><span class="pv">🏋️ Arms + Core (4th Day)</span></div><div class="pr"><span class="pk">Saturday</span><span class="pv">🏸 Badminton</span></div><div class="pr"><span class="pk">Sunday</span><span class="pv">🚶 30 min brisk walk only</span></div></div>
+      <div class="cl cl-red" style="margin:0">Only on genuinely high-energy weeks. Leg Thu → Badminton Sat = 48h ✅. Don't make this every week.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PPL -->
+<div id="tc-ppl" class="tc">
+  <div class="sh"><div class="si">🏋️</div><div><div class="sh-t">Your PPL — Mapped + Updated</div><div class="sh-s">Your actual exercises · Additions clearly marked</div></div></div>
+  <div class="cl cl-amber"><strong>How to read:</strong> Existing exercises listed as-is. <span class="bx bx-new">NEW</span> = additions for bodybuilder development or badminton mechanics. <span class="bx bx-mand">MANDATORY</span> = was optional before, no longer.</div>
+  <div class="itabs">
+    <div class="itab active" onclick="swInner(this,'push')">Push Day</div>
+    <div class="itab" onclick="swInner(this,'pull')">Pull Day</div>
+    <div class="itab" onclick="swInner(this,'legs')">Legs Day</div>
+    <div class="itab" onclick="swInner(this,'arms')">4th Day</div>
+  </div>
+  <div id="inner-push" class="ic active">
+    <div class="cl cl-blue">Alternate between <strong>Option A</strong> (dumbbell) and <strong>Option B</strong> (cable/Arnold) each week. Additions at the bottom apply to both.</div>
+    <div class="card">
+      <div class="slb">Chest — Option A (Alternate Weeks)</div>
+      <ul class="xl"><li>Flat Dumbbell Press<span class="xs">4 × 8–10</span></li><li>Incline Dumbbell Press<span class="xs">3 × 10</span></li><li>Machine Flies (pec deck)<span class="xs">3 × 12–15</span></li></ul>
+      <div class="slb">Chest — Option B (Alternate Weeks)</div>
+      <ul class="xl"><li>Cable Fly — low to high (lower pec)<span class="xs">3 × 12</span></li><li>Cable Fly — high to low (upper pec)<span class="xs">3 × 12</span></li><li>Cable Cross — neutral (mid pec)<span class="xs">3 × 12–15</span></li></ul>
+    </div>
+    <div class="card">
+      <div class="slb">Shoulders — Option A</div>
+      <ul class="xl"><li>Dumbbell Shoulder Press (seated)<span class="xs">3 × 10</span></li><li>Lateral Raises<span class="xs">3 × 12–15</span></li><li>Seated Incline Rear-Delt Fly<span class="xs">3 × 15</span></li></ul>
+      <div class="slb">Shoulders — Option B</div>
+      <ul class="xl"><li>Arnold Press<span class="xs">3 × 10</span></li><li>Cable Lateral Raises<span class="xs">3 × 12–15</span></li><li>Face Pulls <span class="bx bx-mand">MANDATORY</span><span class="xs">3 × 15</span></li></ul>
+      <div class="cl cl-amber">When doing Option A, <strong>always add face pulls at the end</strong>. Non-negotiable for shoulder health given your left shoulder and overhead smash demands.</div>
+    </div>
+    <div class="card">
+      <div class="slb">Triceps — Any 2</div>
+      <ul class="xl"><li>Tricep Pushdown (rope or bar)<span class="xs">3 × 12</span></li><li>Overhead Extension (DB or cable)<span class="xs">3 × 10</span></li><li>Skull Crushers (EZ bar)<span class="xs">3 × 10</span></li></ul>
+    </div>
+    <div class="card" style="border-color:var(--glt)">
+      <div class="slb ac">Additions — Always After Push Day</div>
+      <ul class="xl"><li><strong>Face Pulls</strong> (if not already done) <span class="bx bx-new">NEW</span> <span class="bx bx-mand">MAND</span><span class="xs">3 × 15</span></li><li><strong>Band External Rotation</strong> — anchor at elbow height, rotate outward <span class="bx bx-new">NEW</span><span class="xs">2 × 15 each</span></li><li><strong>Med Ball Overhead Slam</strong> — full body smash motion <span class="bx bx-new">NEW</span><span class="xs">3 × 8</span></li></ul>
+      <div class="cl cl-blue" style="margin-top:.75rem;margin-bottom:0">External rotation protects your rotator cuff — critical for smash longevity. Overhead slam builds the same explosive extension as a jump smash. 8 minutes total.</div>
+    </div>
+  </div>
+  <div id="inner-pull" class="ic">
+    <div class="cl cl-blue">Your pull day is already well-structured. One important note on form for your lower back with the landmine row.</div>
+    <div class="card">
+      <div class="slb">Back</div>
+      <ul class="xl"><li>Lat Pulldown (cable, wide grip)<span class="xs">4 × 10</span></li><li>Cable Rowing (seated, neutral grip)<span class="xs">3 × 12</span></li><li>Lat Pulldown Isolate Machine<span class="xs">3 × 10–12</span></li><li>Landmine Row (bar anchored, single-arm) <span class="bx bx-warn">BACK NOTE</span><span class="xs">3 × 10</span></li></ul>
+      <div class="cl cl-amber">Landmine row — keep spine neutral. If you feel it in your lower back instead of lats, drop weight 10% and reset form.</div>
+      <div class="slb">Traps</div>
+      <ul class="xl"><li>Shrugs (barbell or dumbbell)<span class="xs">3 × 15</span></li></ul>
+      <div class="slb">Biceps — Any 2</div>
+      <ul class="xl"><li>EZ Bar / Barbell Curl<span class="xs">3 × 12</span></li><li>Dumbbell Curl (supinating)<span class="xs">3 × 12</span></li><li>Hammer Curl<span class="xs">3 × 12</span></li><li>Cable Curl<span class="xs">3 × 15</span></li></ul>
+      <div class="slb">Forearms — 2 Variations</div>
+      <ul class="xl"><li>Wrist Curl (palms up)<span class="xs">3 × 15</span></li><li>Reverse Wrist Curl (palms down)<span class="xs">3 × 15</span></li></ul>
+    </div>
+    <div class="card" style="border-color:var(--glt)">
+      <div class="slb ac">Addition — End of Pull Day</div>
+      <ul class="xl"><li><strong>Band Pull-Aparts</strong> — hold at chest width, pull to full extension, control return <span class="bx bx-new">NEW</span><span class="xs">2 × 20</span></li></ul>
+      <div class="cl cl-blue" style="margin-top:.5rem;margin-bottom:0">Strengthens rear delts and rhomboids — the muscles stabilizing your shoulder during every smash. 3 minutes.</div>
+    </div>
+  </div>
+  <div id="inner-legs" class="ic">
+    <div class="cl cl-red"><strong>Legs Day is the most updated.</strong> Hip thrusts added, lateral walks and shuffles added as drills. All additions are back and knee safe. Core finisher is mandatory.</div>
+    <div class="card">
+      <div class="slb">Your Current Exercises</div>
+      <ul class="xl"><li>Leg Extension (machine)<span class="xs">3 × 15</span></li><li>Leg Curl (lying or seated)<span class="xs">3 × 12</span></li><li>Abductor Machine (push outward)<span class="xs">3 × 15</span></li><li>Adductor Machine (squeeze inward)<span class="xs">3 × 15</span></li><li>Calf Raises (seated or standing)<span class="xs">4 × 15–20</span></li></ul>
+    </div>
+    <div class="card" style="border-color:var(--glt)">
+      <div class="slb ac">Additions to Leg Day</div>
+      <ul class="xl"><li><strong>Hip Thrusts</strong> — shoulders on bench, drive hips up, hold 1s at top <span class="bx bx-new">NEW</span><span class="xs">4 × 12–15</span></li><li><strong>Band Lateral Monster Walks</strong> — band around ankles, squat position, 15 steps each direction <span class="bx bx-new">NEW</span><span class="xs">3 × 15 each</span></li><li><strong>Floor Lateral Shuffles</strong> — quick steps each direction, touch floor at each end <span class="bx bx-new">NEW</span><span class="xs">3 × 30 sec</span></li></ul>
+      <div class="cl cl-blue" style="margin-top:.75rem;margin-bottom:0"><strong>Hip thrusts</strong> power your jump smash take-off. Start bodyweight 2 weeks, then add a plate. <strong>Lateral walks + shuffles</strong> directly simulate court side movement.</div>
+    </div>
+    <div class="card">
+      <div class="slb">Core Finisher — Always on Leg Day (10 min)</div>
+      <ul class="xl"><li>Dead Bug — back flat throughout<span class="xs">3 × 8 each</span></li><li>Bird Dog — no hip rotation, slow<span class="xs">3 × 10 each</span></li><li>Glute Bridge — hold 1s at top<span class="xs">3 × 15</span></li><li>Side Plank — from knee if needed<span class="xs">3 × 20–30s each</span></li></ul>
+      <div class="cl cl-amber" style="margin-top:.5rem;margin-bottom:0">Back rehabilitation protocol. Not optional. 10 minutes. Do it every leg day — this keeps your disc issue from worsening.</div>
+    </div>
+  </div>
+  <div id="inner-arms" class="ic">
+    <div class="cl cl-blue">4th gym day — lighter, arms focused, full core routine. Add when energy allows. Don't force it on heavy weeks.</div>
+    <div class="card">
+      <div class="slb">Biceps</div>
+      <ul class="xl"><li>EZ Bar Curl<span class="xs">3 × 12</span></li><li>Incline Dumbbell Curl (long head)<span class="xs">3 × 12</span></li><li>Cable Curl (peak contraction)<span class="xs">3 × 15</span></li></ul>
+      <div class="slb">Triceps</div>
+      <ul class="xl"><li>Rope Pushdown<span class="xs">3 × 12</span></li><li>Overhead Extension (cable or DB)<span class="xs">3 × 10</span></li><li>Skull Crushers<span class="xs">3 × 10</span></li></ul>
+      <div class="slb">Forearms + Core + Stretch</div>
+      <ul class="xl"><li>Wrist curls + reverse wrist curls<span class="xs">2 × 15 each</span></li><li>Dead Bug · Bird Dog · Glute Bridge · Side Plank · Cat-Cow<span class="xs">10 min</span></li><li>10 min full body stretch — chest, hip flexors, hamstrings, shoulders</li></ul>
+    </div>
+  </div>
+</div>
+
+<!-- DRILLS -->
+<div id="tc-drills" class="tc">
+  <div class="sh"><div class="si">🏸</div><div><div class="sh-t">Gym-Based Badminton Drills</div><div class="sh-s">Resistance bands · Medicine ball · Open floor — no court needed</div></div></div>
+  <div class="cl cl-blue">These drills are <strong>10–15 min finishers</strong> on specific gym days. All indoor, no court needed. Two goals: jump smash power and court movement.</div>
+  <div class="sh"><div class="si">⚡</div><div><div class="sh-t">Jump Smash Drills</div><div class="sh-s">Add at end of Push Day — upper body already warm</div></div></div>
+  <div class="dc"><div class="dc-h"><div class="dc-n">01</div><div><div class="dc-title">Medicine Ball Overhead Slam</div><div class="dc-sets">3 × 8 reps · Push Day Finisher</div><div class="dc-why">→ Simulates the explosive downward extension of a smash stroke</div><div class="dc-how">Stand feet shoulder-width. Hold med ball overhead, arms nearly straight. Exhale and slam the ball straight down with full force — core, lats, shoulders in one motion. Pick it up, reset, repeat.</div><div class="dc-warn">⚠ Keep lower back neutral — don't hyperextend at the top. Start light (4–6 kg).</div></div></div></div>
+  <div class="dc"><div class="dc-h"><div class="dc-n">02</div><div><div class="dc-title">Band Overhead Pull + Extension</div><div class="dc-sets">3 × 12 reps each arm · Push Day Finisher</div><div class="dc-why">→ Trains shoulder and lat engagement of the jump smash follow-through</div><div class="dc-how">Anchor band above head height. Stand side-on. Grip with racket hand, elbow slightly bent. Pull band downward and forward in a smash arc — mimicking the exact racket swing path. Slow return, control the eccentric.</div><div class="dc-warn">⚠ Don't yank — the control on the way back is where the shoulder strength builds.</div></div></div></div>
+  <div class="dc"><div class="dc-h"><div class="dc-n">03</div><div><div class="dc-title">Med Ball Rotational Wall Throw</div><div class="dc-sets">3 × 10 each side · Push Day Finisher</div><div class="dc-why">→ Builds rotational core power — the torso rotation that generates smash velocity</div><div class="dc-how">Stand 1m from wall, side-on (right shoulder toward wall). Hold ball at chest. Rotate away (load), then explosively rotate and throw into wall. Catch the rebound, reset. Power comes from hips first, then shoulders, then arms — same sequence as a smash.</div><div class="dc-warn">⚠ Back safe — keep core braced. Use a soft wall if noise is an issue.</div></div></div></div>
+  <div class="dc"><div class="dc-h"><div class="dc-n">04</div><div><div class="dc-title">Hip Thrust Jump (Explosive Hip Extension)</div><div class="dc-sets">3 × 8 reps · Legs Day Finisher</div><div class="dc-why">→ Trains the explosive glute drive that launches your body into a jump smash</div><div class="dc-how">Set up for your regular hip thrust. Drive hips up with maximum speed — squeeze hard at the top as if pushing through the floor. Don't actually jump (safe for knees). Goal is neural speed. Rest 10s between reps. Every rep = an imaginary take-off.</div><div class="dc-warn">⚠ No actual jumping required. The explosive contraction is the training stimulus.</div></div></div></div>
+  <div class="sh"><div class="si">🏃</div><div><div class="sh-t">Court Movement Drills</div><div class="sh-s">Add at end of Legs Day — hips and legs already warm</div></div></div>
+  <div class="dc grn"><div class="dc-h"><div class="dc-n">05</div><div><div class="dc-title">Band Lateral Monster Walks</div><div class="dc-sets">3 × 15 steps each direction · Legs Day Finisher</div><div class="dc-why">→ Directly strengthens hip abductors used in court side-to-side movement</div><div class="dc-how">Band around ankles. Slight squat position. 15 wide steps right, maintaining band tension throughout, then 15 steps left. Keep toes forward. The burn in your outer glutes is exactly the muscles you push off with sideways on court.</div><div class="dc-warn">⚠ Keep knees tracking over toes. Don't let them collapse inward.</div></div></div></div>
+  <div class="dc grn"><div class="dc-h"><div class="dc-n">06</div><div><div class="dc-title">Floor Lateral Shuffles</div><div class="dc-sets">3 × 30 seconds · Legs Day Finisher</div><div class="dc-why">→ Direct gym simulation of court-side movement — same footwork as covering the sideline</div><div class="dc-how">Mark two points 3–4m apart. Athletic stance (slight squat, weight on balls of feet). Shuffle 5–6 steps to one side, touch the marker low (simulate reaching a shuttle), shuffle back. 30s continuous. Rest 30s between sets.</div><div class="dc-warn">⚠ Touch marker by bending hips and knees — not by rounding your lower back.</div></div></div></div>
+  <div class="dc grn"><div class="dc-h"><div class="dc-n">07</div><div><div class="dc-title">Band Forward Diagonal Lunge Walk</div><div class="dc-sets">3 × 10 each leg · Legs Day Finisher</div><div class="dc-why">→ Mimics the forward lunge to the net needed for every net shot</div><div class="dc-how">Band around ankles. Lunge step diagonally forward-right, bring back foot up. Then diagonally forward-left. Alternate legs for 10 steps each. Trains hip flexors and glutes in the exact direction of court forward lunges.</div><div class="dc-warn">⚠ Knee concerns — lunge depth at 90° max. Knee doesn't go past toes.</div></div></div></div>
+  <div class="dc grn"><div class="dc-h"><div class="dc-n">08</div><div><div class="dc-title">Single-Leg Balance Hold (Eyes Closed)</div><div class="dc-sets">3 × 30 sec each leg · Any Gym Day</div><div class="dc-why">→ Builds ankle and knee proprioception — prevents ankle rolls on court</div><div class="dc-how">Stand one leg, slight knee bend. Close eyes. Hold 30 seconds. The small wobbles are the training — ankle, knee, and hip stabilizers firing to keep you upright. Progress to arm swings while balancing, or standing on a folded towel.</div><div class="dc-warn">⚠ Stand near a wall initially. Skip if there's acute joint pain — do single-leg leg press instead.</div></div></div></div>
+  <div class="cl cl-green">Quick reference: <strong>Push Day finishers = Drills 01, 02, 03</strong> (smash power). <strong>Legs Day finishers = Drills 04, 05, 06, 07</strong> (explosive + movement). <strong>Drill 08</strong> = any day as a warmup.</div>
+</div>
+
+<!-- CARDIO -->
+<div id="tc-cardio" class="tc">
+  <div class="sh"><div class="si">❤️</div><div><div class="sh-t">Zone 2 Cardio — In the Gym</div><div class="sh-s">No outdoor running required</div></div></div>
+  <div class="cl cl-blue">Zone 2 = heart rate where you can hold a full conversation but can't sing comfortably. For most people: <strong>130–145 bpm</strong>. Builds aerobic base, improves rally recovery, burns fat without eating into muscle.</div>
+  <div class="card">
+    <div class="ctitle">Best Equipment (Ranked for Your Back &amp; Knees)</div>
+    <div class="pb"><div class="pr"><span class="pk">#1 — Stationary Bike</span><span class="pv ok">Zero spinal compression, minimal knee stress. Best choice.</span></div><div class="pr"><span class="pk">#2 — Elliptical</span><span class="pv">Low impact, full body. Good alternative.</span></div><div class="pr"><span class="pk">#3 — Incline Walk (Treadmill)</span><span class="pv">15% incline, 5–6 kmph. Back stays neutral. Avoid running.</span></div><div class="pr"><span class="pk">Avoid — Rowing Machine</span><span class="pv no">Aggravates lower back with volume. Skip for now.</span></div></div>
+  </div>
+  <div class="card">
+    <div class="ctitle">Zone 2 Protocol by Phase</div>
+    <div class="slb">Phase 1 — Lean Bulk (Now)</div>
+    <div class="pb"><div class="pr"><span class="pk">Frequency</span><span class="pv">2× per week</span></div><div class="pr"><span class="pk">Duration</span><span class="pv">30–35 min per session</span></div><div class="pr"><span class="pk">Heart Rate</span><span class="pv">130–145 bpm (conversational)</span></div><div class="pr"><span class="pk">Why kept low</span><span class="pv">Too much cardio burns calories needed for muscle growth</span></div></div>
+    <div class="slb">Phase 2 — Cut</div>
+    <div class="pb"><div class="pr"><span class="pk">Frequency</span><span class="pv">3–4× per week</span></div><div class="pr"><span class="pk">Duration</span><span class="pv">40–45 min per session</span></div><div class="pr"><span class="pk">Calorie burn</span><span class="pv">~200–300 kcal per session</span></div></div>
+  </div>
+  <div class="cl cl-green"><strong>Your badminton sessions already count as Zone 2 cardio.</strong> Sustained moderate intensity sits right in the 130–145 bpm zone. No additional cardio needed on badminton days — those 2 sessions per week are already doing the work.</div>
+  <div class="card">
+    <div class="ctitle">What Zone 2 Does for Your Badminton</div>
+    <ul class="xl"><li>Faster recovery between rallies — less winded between points</li><li>Improved fat oxidation — body uses fat during moderate play, saves glycogen for sprints</li><li>Lower resting heart rate over weeks — heart becomes more efficient</li><li>Mental sharpness in long matches — aerobic base keeps brain oxygenated in the 3rd set</li></ul>
+  </div>
+</div>
+
+<!-- DIET PLAN -->
+<div id="tc-diet" class="tc">
+  <div class="itabs">
+    <button class="itab active" data-diet="bulk" onclick="swDiet('bulk')">Bulking Plan</button>
+    <button class="itab" data-diet="cut" onclick="swDiet('cut')">Cutting Plan</button>
+    <button class="itab" data-diet="cheats" onclick="swDiet('cheats')">Cheat Meals</button>
+  </div>
+  <div id="diet-bulk" class="ic active">
+    <div class="pb-banner pb-bulk"><div class="pb-icon">💪</div><div class="pb-text"><h3>Lean Bulk Phase</h3><p>~1,954–2,054 kcal · 150–157g protein · Mango option on non-veg days</p></div><div class="pb-avg"><div class="avs"><span class="v">1,988</span><span class="l">Avg kcal/day</span></div><div class="avs"><span class="v">152g</span><span class="l">Avg protein</span></div></div></div>
+    <div class="dnav" id="dnav-bulk"></div>
+    <div id="dcont-bulk"></div>
+  </div>
+  <div id="diet-cut" class="ic">
+    <div class="pb-banner pb-cut"><div class="pb-icon">🔥</div><div class="pb-text"><h3>Cutting Phase</h3><p>No cheats · Guava only · 1,879–1,959 kcal · Protein 150–155g maintained</p></div><div class="pb-avg"><div class="avs"><span class="v">1,908</span><span class="l">Avg kcal/day</span></div><div class="avs"><span class="v">152g</span><span class="l">Avg protein</span></div></div></div>
+    <div class="dnav" id="dnav-cut"></div>
+    <div id="dcont-cut"></div>
+  </div>
+  <div id="diet-cheats" class="ic">
+    <div id="dcont-cheats"></div>
+  </div>
+</div>
+
+<!-- HEALTH -->
+<div id="tc-health" class="tc">
+  <div class="sh"><div class="si">🦴</div><div><div class="sh-t">Lower Back — Daily 5-Min Protocol</div><div class="sh-s">Every morning before your phone. Most important habit in this plan.</div></div></div>
+  <div class="card">
+    <ul class="xl"><li>Cat-Cow — hands and knees, 10 slow reps. Gentle spinal mobilisation.<span class="xs">10 reps</span></li><li>Bird Dog — opposite arm and leg, 2s hold, no hip rotation.<span class="xs">8 each side</span></li><li>Glute Bridge — push hips up, 1s squeeze at top.<span class="xs">15 reps</span></li><li>Child's Pose — arms extended, breathe into lower back.<span class="xs">30s</span></li><li>Hip Flexor Stretch — kneeling lunge, push hips gently forward.<span class="xs">30s each</span></li></ul>
+    <div class="cl cl-blue" style="margin-top:.75rem;margin-bottom:0">5 minutes. The disc responds to consistent daily movement — not rest. Results at 3–4 weeks of consistency.</div>
+  </div>
+  <div class="sh"><div class="si">🪑</div><div><div class="sh-t">Office Back Management (9–6)</div></div></div>
+  <div class="card"><ul class="xl"><li>Stand and walk 5 min every 45–60 min — set a phone alarm. Biggest single habit for reducing back load.</li><li>Lumbar support behind lower back — a rolled jacket works fine. Maintains natural curve.</li><li>Screen at eye level — neck strain compounds into upper and lower back pain over weeks.</li><li>Walk during phone calls — any movement is better than continuous sitting.</li></ul></div>
+  <div class="sh"><div class="si">🦵</div><div><div class="sh-t">Knees &amp; Uric Acid</div></div></div>
+  <div class="card"><ul class="xl"><li><strong>Get the serum uric acid blood test first</strong> — simple and cheap. Confirm before attributing soreness to uric acid vs training load.</li><li>Drink 3.5L+ water daily — most important uric acid management tool. Guava in your breakfast helps via Vitamin C.</li><li>If knees ache during badminton — stop. Muscle soreness = fine. Joint pain = stop and rest.</li><li>Knee sleeves on leg day — optional but useful if knees feel warm during hip thrusts.</li></ul></div>
+  <div class="sh"><div class="si">🌙</div><div><div class="sh-t">Sleep, Recovery &amp; The Long Game</div></div></div>
+  <div class="card">
+    <div class="ri"><div class="ri-icon">😴</div><div><div class="ri-t">Sleep 7.5–8 Hours — Non-Negotiable</div><div class="ri-d">Growth hormone secretes almost entirely during deep sleep. Cutting to 6 hours during bulk reduces muscle gain by ~40%. Fixed bedtime matters more than total hours. Consistent on weekdays and weekends.</div></div></div>
+    <div class="ri"><div class="ri-icon">🧠</div><div><div class="ri-t">Decompress Before Gym</div><div class="ri-d">After a cognitively demanding workday, even 15 min of walking or quiet time before the gym significantly improves workout quality. Cortisol from work stress blunts the anabolic response.</div></div></div>
+    <div class="ri"><div class="ri-icon">⚖️</div><div><div class="ri-t">Deload Every 4–6 Weeks</div><div class="ri-d">One week at 50–60% of normal weight, same movements. Your lower back especially benefits. This is when previous weeks of training consolidate into actual strength. Most gym-goers plateau because they never deload.</div></div></div>
+    <div class="ri"><div class="ri-icon">🚶</div><div><div class="ri-t">Rest Day — 30 Min Brisk Walk</div><div class="ri-d">Not Zone 2 — just movement. Improves blood flow to recovering muscles, reduces stiffness, therapeutic for disc issues. Better than full rest most days.</div></div></div>
+    <div class="ri" style="border-bottom:none"><div class="ri-icon">🎧</div><div><div class="ri-t">When to Skip Gym</div><div class="ri-d"><strong>Skip if:</strong> sharp lower back pain, joint pain (not muscle soreness), fever, acute shoulder pain, under 5 hours sleep. <strong>Push through:</strong> general tiredness, DOMS, low motivation — gently.</div></div></div>
+  </div>
+  <div class="sh"><div class="si">💊</div><div><div class="sh-t">Supplements — Essentials Only</div></div></div>
+  <div class="card">
+    <ul class="xl">
+      <li><strong>Creatine Monohydrate</strong> — 5g/day with any meal. Most evidence-backed supplement in existence.<span class="xs">Daily</span></li>
+      <li><strong>Vitamin D3 + K2</strong> — 60,000 IU weekly ×4 (loading now) → then 2,000–4,000 IU D3 + 100–200mcg K2 MK-7 daily. Take with largest meal (fat-soluble).<span class="xs">Daily</span></li>
+      <li><strong>Omega-3 Fish Oil</strong> — 2–3g EPA/DHA. Joint anti-inflammation — knees, shoulder, lower back.<span class="xs">Daily</span></li>
+      <li><strong>Magnesium Glycinate</strong> — 200–300mg before bed. Sleep quality, muscle recovery, cramping.<span class="xs">Nightly</span></li>
+      <li><strong>B12 (Methylcobalamin)</strong> — 500–1,000mcg sublingual. Critical on veg days.<span class="xs">Daily</span></li>
+    </ul>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ── NAVIGATION ──────────────────────────────────────────
+function swTab(id) {
+  document.querySelectorAll('.tc').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.mtab').forEach(function(b) { b.classList.remove('active'); });
+  var target = document.getElementById('tc-' + id);
+  if (target) target.classList.add('active');
+  var btn = document.querySelector('.mtab[data-tab="' + id + '"]');
+  if (btn) btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function swInner(btn, id) {
+  var p = btn.closest('.tc');
+  p.querySelectorAll('.itab').forEach(function(t) { t.classList.remove('active'); });
+  p.querySelectorAll('.ic').forEach(function(c) { c.classList.remove('active'); });
+  btn.classList.add('active');
+  var target = p.querySelector('#inner-' + id);
+  if (target) target.classList.add('active');
+}
+
+function swDiet(id) {
+  document.querySelectorAll('#tc-diet .itab').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('#tc-diet .ic').forEach(function(c) { c.classList.remove('active'); });
+  var btn = document.querySelector('#tc-diet .itab[data-diet="' + id + '"]');
+  if (btn) btn.classList.add('active');
+  var cont = document.getElementById('diet-' + id);
+  if (cont) cont.classList.add('active');
+}
+
+function toggleDay(h) {
+  var b = h.nextElementSibling;
+  var c = h.querySelector('.sday-chv');
+  var isOpen = b.classList.contains('open');
+  document.querySelectorAll('.sday-bd').forEach(function(x) { x.classList.remove('open'); });
+  document.querySelectorAll('.sday-hd').forEach(function(x) { x.classList.remove('open'); x.querySelector('.sday-chv').classList.remove('open'); });
+  if (!isOpen) { b.classList.add('open'); h.classList.add('open'); c.classList.add('open'); }
+}
+
+// ── DIET DATA ────────────────────────────────────────────
+var VB = [{food:'Oats',qty:'30g',k:115,p:4,f:3},{food:'Chia Seeds',qty:'10g',k:49,p:2,f:4},{food:'Curd (in bowl)',qty:'100g',k:60,p:4,f:0},{food:'Super You Protein',qty:'1.5 scoop',k:180,p:36,f:2},{food:'Mixed Dry Fruits',qty:'20g',k:60,p:2,f:1},{food:'Guava',qty:'250g',k:150,p:3,f:9}];
+var TBF = [{food:'Oats',qty:'30g',k:115,p:4,f:3},{food:'Chia Seeds',qty:'10g',k:49,p:2,f:4},{food:'Curd (in bowl)',qty:'100g',k:60,p:4,f:0},{food:'Super You Protein',qty:'1.5 scoop',k:180,p:36,f:2},{food:'Mixed Dry Fruits',qty:'20g',k:60,p:2,f:1},{food:'Guava / Mango \u2605',qty:'250g / 150g',k:150,p:3,f:9},{food:'Whole Eggs',qty:'4',k:280,p:24,f:0}];
+var CBF = [{food:'Oats',qty:'30g',k:115,p:4,f:3},{food:'Chia Seeds',qty:'10g',k:49,p:2,f:4},{food:'Curd (in bowl)',qty:'100g',k:60,p:4,f:0},{food:'Super You Protein',qty:'1.5 scoop',k:180,p:36,f:2},{food:'Mixed Dry Fruits',qty:'20g',k:60,p:2,f:1},{food:'Guava / Mango \u2605',qty:'250g / 150g',k:150,p:3,f:9},{food:'Whole Eggs',qty:'3',k:210,p:18,f:0},{food:'Egg Whites',qty:'2',k:34,p:7,f:0}];
+var TCF = [{food:'Oats',qty:'30g',k:115,p:4,f:3},{food:'Chia Seeds',qty:'10g',k:49,p:2,f:4},{food:'Curd (in bowl)',qty:'100g',k:60,p:4,f:0},{food:'Super You Protein',qty:'1.5 scoop',k:180,p:36,f:2},{food:'Mixed Dry Fruits',qty:'20g',k:60,p:2,f:1},{food:'Guava',qty:'250g',k:150,p:3,f:9},{food:'Whole Eggs',qty:'4',k:280,p:24,f:0}];
+var CCF = [{food:'Oats',qty:'30g',k:115,p:4,f:3},{food:'Chia Seeds',qty:'10g',k:49,p:2,f:4},{food:'Curd (in bowl)',qty:'100g',k:60,p:4,f:0},{food:'Super You Protein',qty:'1.5 scoop',k:180,p:36,f:2},{food:'Mixed Dry Fruits',qty:'20g',k:60,p:2,f:1},{food:'Guava',qty:'250g',k:150,p:3,f:9},{food:'Whole Eggs',qty:'3',k:210,p:18,f:0},{food:'Egg Whites',qty:'3',k:51,p:11,f:0}];
+var VL  = [{food:'Rice',qty:'180g',k:240,p:5,f:1},{food:'Dal',qty:'1.5 cups',k:250,p:15,f:6},{food:'Curd',qty:'200g',k:120,p:7,f:0}];
+var VLC = [{food:'Rice',qty:'150g',k:195,p:4,f:1},{food:'Dal',qty:'1.5 cups',k:250,p:15,f:6},{food:'Curd',qty:'150g',k:90,p:5,f:0}];
+var NL  = [{food:'Rice',qty:'200g',k:260,p:5,f:1},{food:'Curry',qty:'\u2014',k:200,p:null,f:null},{food:'Curd',qty:'150g',k:90,p:5,f:0}];
+var NLC = [{food:'Rice',qty:'150g',k:195,p:4,f:1},{food:'Curry',qty:'\u2014',k:200,p:null,f:null},{food:'Curd',qty:'100g',k:60,p:4,f:0}];
+var PV  = [{food:'Protein Bar',qty:'1 bar',k:190,p:10,f:3}];
+var PN  = [{food:'Fruit (seasonal)',qty:'1 serving',k:80,p:1,f:2}];
+var VD  = [{food:'High Protein Paneer',qty:'200g',k:380,p:50,f:0},{food:'Vegetables',qty:'Free',k:100,p:3,f:4}];
+var CD  = [{food:'Chicken (raw)',qty:'250g',k:400,p:60,f:0},{food:'Vegetables',qty:'Free',k:100,p:3,f:4}];
+var SD  = [{food:'Soya Chunks',qty:'60g raw',k:250,p:32,f:5},{food:'Super You Protein',qty:'1.5 scoop',k:180,p:36,f:2},{food:'Vegetables',qty:'Free',k:100,p:3,f:4}];
+var PS  = [{food:'Super You Protein',qty:'0.5 scoop',k:60,p:12,f:1}];
+
+function ml(t,mt,it) { return {time:t,type:mt,items:it}; }
+
+var PLANS = {
+  bulk: { days: [
+    {id:'MON',label:'Monday',type:'veg',note:'Vegetarian Day',kcal:1954,prot:153,fib:34,meals:[ml('7:30 AM','Breakfast',VB),ml('1:00 PM','Lunch',VL),ml('5:00 PM','Pre-Workout',PV),ml('8:00 PM','Dinner',VD),ml('10:00 PM','Post-Workout',PS)]},
+    {id:'TUE',label:'Tuesday',type:'non-veg',note:'Non-Veg Day · Soya Dinner',kcal:2054,prot:157,fib:33,meals:[ml('7:30 AM','Breakfast',TBF),ml('1:00 PM','Lunch',NL),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',SD)]},
+    {id:'WED',label:'Wednesday',type:'non-veg',note:'Non-Veg Day · Chicken Dinner',kcal:1988,prot:150,fib:26,meals:[ml('7:30 AM','Breakfast',CBF),ml('1:00 PM','Lunch',NL),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]},
+    {id:'THU',label:'Thursday',type:'veg',note:'Vegetarian Day',kcal:1954,prot:153,fib:34,meals:[ml('7:30 AM','Breakfast',VB),ml('1:00 PM','Lunch',VL),ml('5:00 PM','Pre-Workout',PV),ml('8:00 PM','Dinner',VD),ml('10:00 PM','Post-Workout',PS)]},
+    {id:'FRI',label:'Friday',type:'non-veg',note:'Non-Veg Day · Chicken Dinner',kcal:1988,prot:150,fib:26,meals:[ml('7:30 AM','Breakfast',CBF),ml('1:00 PM','Lunch',NL),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]},
+    {id:'SAT',label:'Saturday',type:'non-veg',note:'Non-Veg Day · Chicken (Standard)',kcal:1988,prot:150,fib:26,meals:[ml('7:30 AM','Breakfast',CBF),ml('1:00 PM','Lunch',NL),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]},
+    {id:'SUN',label:'Sunday',type:'non-veg',note:'Non-Veg Day · Chicken Dinner',kcal:1988,prot:150,fib:26,meals:[ml('7:30 AM','Breakfast',CBF),ml('1:00 PM','Lunch',NL),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]}
+  ]},
+  cut: { days: [
+    {id:'MON',label:'Monday',type:'veg',note:'Vegetarian Day · Cutting',kcal:1879,prot:150,fib:34,meals:[ml('7:30 AM','Breakfast',VB),ml('1:00 PM','Lunch',VLC),ml('5:00 PM','Pre-Workout',PV),ml('8:00 PM','Dinner',VD),ml('10:00 PM','Post-Workout',PS)]},
+    {id:'TUE',label:'Tuesday',type:'non-veg',note:'Non-Veg · Soya · Cutting',kcal:1959,prot:155,fib:33,meals:[ml('7:30 AM','Breakfast',TCF),ml('1:00 PM','Lunch',NLC),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',SD)]},
+    {id:'WED',label:'Wednesday',type:'non-veg',note:'Non-Veg · Chicken · Cutting',kcal:1910,prot:152,fib:26,meals:[ml('7:30 AM','Breakfast',CCF),ml('1:00 PM','Lunch',NLC),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]},
+    {id:'THU',label:'Thursday',type:'veg',note:'Vegetarian Day · Cutting',kcal:1879,prot:150,fib:34,meals:[ml('7:30 AM','Breakfast',VB),ml('1:00 PM','Lunch',VLC),ml('5:00 PM','Pre-Workout',PV),ml('8:00 PM','Dinner',VD),ml('10:00 PM','Post-Workout',PS)]},
+    {id:'FRI',label:'Friday',type:'non-veg',note:'Non-Veg · Chicken · Cutting',kcal:1910,prot:152,fib:26,meals:[ml('7:30 AM','Breakfast',CCF),ml('1:00 PM','Lunch',NLC),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]},
+    {id:'SAT',label:'Saturday',type:'non-veg',note:'Non-Veg · Chicken · Cutting',kcal:1910,prot:152,fib:26,meals:[ml('7:30 AM','Breakfast',CCF),ml('1:00 PM','Lunch',NLC),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]},
+    {id:'SUN',label:'Sunday',type:'non-veg',note:'Non-Veg · Chicken · Cutting',kcal:1910,prot:152,fib:26,meals:[ml('7:30 AM','Breakfast',CCF),ml('1:00 PM','Lunch',NLC),ml('5:00 PM','Pre-Workout',PN),ml('8:00 PM','Dinner',CD)]}
+  ]}
+};
+
+var CHEATS = [
+  {name:'Chicken Biryani',portion:'1 plate (~400g)',k:700,p:38,c:72,fat:22,cat:'Rice',note:'Best cheat — decent protein. Eat at lunch, not dinner.'},
+  {name:'Mutton Biryani',portion:'1 plate (~400g)',k:780,p:35,c:72,fat:28,cat:'Rice',note:'Higher fat than chicken. Limit to once a month.'},
+  {name:'Chicken Mandi',portion:'1 portion (~350g)',k:650,p:42,c:62,fat:18,cat:'Rice',note:'Good protein ratio for a cheat meal.'},
+  {name:'Cheese Burst Pizza',portion:'2 slices',k:760,p:28,c:80,fat:32,cat:'Pizza',note:'High fat + carb. Post-gym day only. Share the box.'},
+  {name:'Margherita Pizza',portion:'2 slices',k:560,p:22,c:66,fat:20,cat:'Pizza',note:'Lighter pizza option.'},
+  {name:'Chicken Shawarma',portion:'1 roll',k:500,p:32,c:42,fat:18,cat:'Wrap',note:'One of the better cheats.'},
+  {name:'Doner Kebab',portion:'1 portion',k:580,p:35,c:40,fat:25,cat:'Wrap',note:'Good protein, moderate fat.'},
+  {name:'Butter Chicken',portion:'1 bowl (250g)',k:400,p:28,c:14,fat:26,cat:'Curry',note:'Without bread — actually acceptable.'},
+  {name:'Butter Naan',portion:'1 piece',k:220,p:6,c:38,fat:6,cat:'Bread',note:'Pair with butter chicken only.'},
+  {name:'Chicken Burger',portion:'1 with bun',k:550,p:28,c:44,fat:24,cat:'Fast Food',note:'Grilled over fried always.'},
+  {name:'French Fries',portion:'Medium (150g)',k:450,p:5,c:57,fat:22,cat:'Fast Food',note:'Minimal nutrition. A side, not a meal.'},
+  {name:'Pasta Arrabiata',portion:'1 portion',k:580,p:18,c:82,fat:14,cat:'Pasta',note:'Lighter pasta option.'},
+  {name:'Pasta Alfredo',portion:'1 portion',k:680,p:20,c:70,fat:32,cat:'Pasta',note:'High fat. Occasional only.'},
+  {name:'Chole Bhature',portion:'1 serving',k:720,p:18,c:84,fat:28,cat:'Indian',note:'Very high carb. Stay hydrated.'},
+  {name:'Samosa',portion:'2 pieces',k:250,p:5,c:32,fat:12,cat:'Snack',note:'Light and manageable.'},
+  {name:'Halwa Puri',portion:'1 serving',k:650,p:10,c:84,fat:28,cat:'Indian',note:'High carb, low protein.'},
+  {name:'Ice Cream',portion:'2 scoops (150g)',k:300,p:5,c:38,fat:14,cat:'Dessert',note:'Occasional treat only.'},
+  {name:'Chocolate Cake',portion:'1 slice (100g)',k:380,p:5,c:52,fat:18,cat:'Dessert',note:'Special occasions only.'}
+];
+
+// ── DIET RENDERING ───────────────────────────────────────
+var DAYSTATE = { bulk: 'MON', cut: 'MON' };
+
+function macroHTML(item) {
+  if (item.p === null) {
+    return '<span class="mb mb-k">' + item.k + ' kcal</span><span class="mb mb-ph">placeholder</span>';
+  }
+  var h = '<span class="mb mb-k">' + item.k + ' kcal</span>';
+  if (item.p > 0) h += '<span class="mb mb-p">' + item.p + 'g P</span>';
+  if (item.f > 0) h += '<span class="mb mb-f">' + item.f + 'g F</span>';
+  return h;
+}
+
+function subTotals(items) {
+  var k = 0, p = 0, f = 0;
+  items.forEach(function(i) {
+    k += i.k;
+    if (i.p) p += i.p;
+    if (i.f) f += i.f;
+  });
+  return { k: k, p: p, f: f };
+}
+
+function mealCardHTML(meal, dtype) {
+  var cls = dtype === 'veg' ? 'v' : 'n';
+  var st = subTotals(meal.items);
+  var rows = meal.items.map(function(i) {
+    return '<div class="fr"><div class="fi"><div class="fn">' + i.food + '</div><div class="fq">' + i.qty + '</div></div><div class="fm">' + macroHTML(i) + '</div></div>';
+  }).join('');
+  var footer = '<div class="mc-ft"><span class="sf"><span>' + st.k + '</span> kcal</span><span class="sf"><span>' + st.p + '</span>g protein</span>' + (st.f ? '<span class="sf"><span>' + st.f + '</span>g fibre</span>' : '') + '</div>';
+  return '<div class="mc ' + cls + '"><div class="mc-hd"><span class="mc-type">' + meal.type + '</span><span class="mc-time">' + meal.time + '</span></div><div class="mc-bd">' + rows + '</div>' + footer + '</div>';
+}
+
+function renderDay(planId, dayId) {
+  var plan = PLANS[planId];
+  var day = null;
+  for (var i = 0; i < plan.days.length; i++) {
+    if (plan.days[i].id === dayId) { day = plan.days[i]; break; }
+  }
+  if (!day) return;
+  var isVeg = day.type === 'veg';
+  var hdrCls = isVeg ? 'v' : 'n';
+  var badge = isVeg ? 'VEG' : 'NON-VEG';
+  var cards = day.meals.map(function(m) { return mealCardHTML(m, day.type); }).join('');
+  var note = '';
+  if (planId === 'bulk' && !isVeg) note = '<div class="plan-note">&#9733; Mango (150g / 90 kcal) can replace Guava on non-veg days during bulking. Nutrition shown is for Guava.</div>';
+  if (planId === 'cut') note = '<div class="plan-note">Cutting phase: smaller rice (150g) and smaller curd portions at lunch. No mango option.</div>';
+  var html = '<div class="dhdr ' + hdrCls + '">' +
+    '<div class="dh-l"><h2>' + day.label + ' <span class="dhbadge">' + badge + '</span></h2><p class="dh-note">' + day.note + '</p></div>' +
+    '<div class="dh-r"><div class="tc-chip"><span class="tv">' + day.kcal.toLocaleString() + '</span><span class="tl">Calories</span></div><div class="tc-chip"><span class="tv">' + day.prot + 'g</span><span class="tl">Protein</span></div><div class="tc-chip"><span class="tv">' + day.fib + 'g</span><span class="tl">Fibre</span></div></div>' +
+    '</div><div class="mgrid">' + cards + '</div>' + note;
+  document.getElementById('dcont-' + planId).innerHTML = html;
+}
+
+function buildPills(planId) {
+  var nav = document.getElementById('dnav-' + planId);
+  nav.innerHTML = '';
+  PLANS[planId].days.forEach(function(day) {
+    var isVeg = day.type === 'veg';
+    var btn = document.createElement('button');
+    btn.className = 'dpill ' + (isVeg ? 'veg-p' : 'nv-p') + (DAYSTATE[planId] === day.id ? ' active' : '');
+    btn.innerHTML = day.id + '<span class="sub">' + (isVeg ? '🥦' : '🍗') + '</span>';
+    (function(d, b) {
+      b.addEventListener('click', function() {
+        DAYSTATE[planId] = d.id;
+        document.querySelectorAll('#dnav-' + planId + ' .dpill').forEach(function(x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        renderDay(planId, d.id);
+      });
+    })(day, btn);
+    nav.appendChild(btn);
+  });
+}
+
+function renderCheats() {
+  var cards = CHEATS.map(function(c) {
+    return '<div class="cc"><div class="cc-top"><div class="cc-name">' + c.name + '</div><span class="cc-cat">' + c.cat + '</span></div>' +
+      '<div class="cc-bd"><div class="cc-port">Portion: ' + c.portion + '</div>' +
+      '<div class="cc-macs"><span class="cm cm-k">' + c.k + ' kcal</span><span class="cm cm-p">' + c.p + 'g P</span><span class="cm cm-c">' + c.c + 'g carbs</span><span class="cm cm-f">' + c.fat + 'g fat</span></div>' +
+      '<div class="cc-note">' + c.note + '</div></div></div>';
+  }).join('');
+  document.getElementById('dcont-cheats').innerHTML =
+    '<div class="ch-hdr"><h2>Cheat Meals Reference</h2><p>Nutrition per standard serving &middot; Bulking only &middot; Avoid entirely during cutting phase</p></div>' +
+    '<div class="cgrid">' + cards + '</div>' +
+    '<div class="plan-note">Strategy: Skip post-workout shake on cheat days. Prioritise protein cheats (biryani, mandi, shawarma over pizza, fries, dessert). Eat at lunch, not dinner. Resume normal meals the very next day.</div>';
+}
+
+// ── INIT ─────────────────────────────────────────────────
+buildPills('bulk'); renderDay('bulk', 'MON');
+buildPills('cut');  renderDay('cut',  'MON');
+renderCheats();
+</script>
+</body>
+</html>
